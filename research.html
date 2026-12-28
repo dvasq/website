@@ -18,24 +18,26 @@
 			//Original data
 			let dataset = {
 				nodes: [
-					{ name: "Mobility"},
-					{ name: "Computer Vision" },
-					{ name: "Mismatch" },
-					{ name: "Displacement" },
-					{ name: "Gender" },
-					
+					{ name: "GPS", type: "method"},
+					{ name: "Computer Vision", type: "method"},
+					{ name: "Mismatch", type: "project"},
+					{ name: "Displacement", type: "project"},
+					{ name: "Gender", type: "project"},
+					{ name: "Mobility Profiles", type: "project"}
 				],
 				edges: [
 					{ source: 0, target: 2 },
 					{ source: 0, target: 3 },
 					{ source: 1, target: 4 },
+					{ source: 0, target: 5 },
+					{ source: 1, target: 5 },
 					
 				]
 			};
 
 			//Initialize a simple force layout, using the nodes and edges in dataset
 			let force = d3.forceSimulation(dataset.nodes)
-						  .force("charge", d3.forceManyBody().strength(-300))
+						  .force("charge", d3.forceManyBody().strength(-800))
 						  .force("link", d3.forceLink(dataset.edges).distance(200))
 						  .force("center", d3.forceCenter().x(w/2).y(h/2));
 
@@ -62,7 +64,12 @@
 				.append("circle")
 				.attr("r", 50)
 				.style("fill", (d, i)=> {
-					return colors(i);
+					if (d.type === "method") {
+						return "purple"
+					} else if (d.type === "project") {
+						return colors(i);
+					}
+
 				})
 				// make mouseover tooltip work
 				.on("mouseover", function(event,d) {
