@@ -34,11 +34,38 @@
     p {
       font-size: 12px;
     }
+    /* photo with rotated links on its left side */
+    .photo {
+      position: relative;
+      display: inline-block;
+    }
+    .side-nav {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 100%;           /* sits just left of the photo */
+      margin-right: 15px;    /* gap between links and photo */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+    .side-nav a {
+      margin-right: 0;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);   /* reads bottom to top */
+    }
   </style>
 </head>
 <body>
 
-  <img src="images/sunglasses.png" alt="Profile Photo">
+  <div class="photo">
+    <nav class="side-nav">
+      <a href="publications.html">@urbancowboy</a>
+      <a href="contact.html">contact</a>
+      <a href="images.html">images</a>
+    </nav>
+    <img src="images/sunglasses.png" alt="Profile Photo">
+  </div>
 
   
   <a href="https://urban.yale.edu/"><br> <br> department of urban studies</a><br>
@@ -51,8 +78,7 @@
     <a href="statement.html" style="color: orange;">statement</a>
     <a href="research.html">research</a>
     <a href="publications.html">papers</a>
-    <a href="contact.html">contact</a>
-    <a href="images.html">images</a>
+    <a href="datasets.html">datasets</a>
   </nav>
 
   <p>
